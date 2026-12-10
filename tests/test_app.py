@@ -25,7 +25,7 @@ def driver():
 
 def test_home_page_loads(driver):
     driver.get(BASE_URL)
-    assert "Notes App" in driver.title
+    assert "Wrong Title" in driver.title
     assert driver.find_element(By.ID, "note-form").is_displayed()
 
 

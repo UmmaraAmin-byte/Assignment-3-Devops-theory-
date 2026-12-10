@@ -7,12 +7,15 @@ pipeline {
             steps { checkout scm }
         }
 
-        stage('Code Linting') {
+                stage('Code Linting') {
             steps {
                 sh 'mkdir -p reports'
                 sh '''
-                    docker run --rm -v $WORKSPACE/app:/work -w /work node:20-alpine sh -c "npm install && npx eslint . -f stylish" | tee reports/eslint.txt
-                    exit ${PIPESTATUS[0]}
+                    set +e
+                    docker run --rm -v $WORKSPACE/app:/work -w /work node:20-alpine sh -c "npm install --no-audit --no-fund && npx eslint . -f stylish" > reports/eslint.txt 2>&1
+                    status=$?
+                    cat reports/eslint.txt
+                    exit $status
                 '''
             }
         }
